@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChaiTailwind — Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Mono', monospace; background: #f5f5f4; }
+  a { text-decoration: none; }
+  input, button, textarea { font-family: inherit; }
+  .devtools-tip {
+    position: fixed; bottom: 20px; right: 20px;
+    background: #000; color: #e8c547;
+    font-size: 11px; padding: 8px 14px;
+    border-radius: 6px; z-index: 999;
+    cursor: pointer; letter-spacing: 0.04em;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="chai-flex chai-justify-between chai-items-center chai-px-8 chai-py-4 chai-bg-black chai-shadow-md">
+  <div class="chai-flex chai-items-center chai-gap-4">
+    <span class="chai-text-white chai-font-bold chai-text-base">
+      &lt;<span style="color:#e8c547">chai</span>/&gt; ChaiTailwind
+    </span>
+    <span class="chai-px-3 chai-py-1 chai-rounded-full" style="border:1px solid #333;font-size:10px;color:#666">demo</span>
+  </div>
+  <div class="chai-flex chai-gap-6 chai-items-center">
+    <a href="index.html" class="chai-text-sm chai-transition chai-hover-text-white" style="color:#888">← Back</a>
+    <a href="https://github.com/nawazish2/chai-tailwind" target="_blank"
+       class="chai-bg-white chai-text-black chai-text-sm chai-font-bold chai-px-4 chai-py-2 chai-rounded-md chai-transition chai-hover-bg-yellow">
+      GitHub
+    </a>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="chai-bg-black chai-px-8 chai-py-16 chai-text-center">
+  <div class="chai-text-white chai-font-bold chai-animate-fade-in" style="font-size:clamp(28px,5vw,56px);line-height:1.1">
+    Everything below is styled<br>
+    <span style="color:#e8c547;font-style:italic">using only chai-* classes.</span>
+  </div>
+  <p class="chai-text-sm chai-mt-4 chai-animate-fade-in" style="color:#888;max-width:480px;margin:16px auto 0">
+    No CSS file. No style tags. Open DevTools → inspect any element → see the inline styles.
+  </p>
+  <div class="chai-flex chai-justify-center chai-gap-3 chai-mt-8 chai-flex-wrap">
+    <span class="chai-px-4 chai-py-2 chai-rounded-full chai-text-sm chai-transition chai-hover-bg-yellow"
+          style="background:rgba(232,197,71,0.15);color:#e8c547;border:1px solid rgba(232,197,71,0.3)">chai-flex</span>
+    <span class="chai-px-4 chai-py-2 chai-rounded-full chai-text-sm"
+          style="background:rgba(96,165,250,0.15);color:#60a5fa;border:1px solid rgba(96,165,250,0.3)">chai-hover-*</span>
+    <span class="chai-px-4 chai-py-2 chai-rounded-full chai-text-sm"
+          style="background:rgba(74,222,128,0.15);color:#4ade80;border:1px solid rgba(74,222,128,0.3)">chai-animate-*</span>
+    <span class="chai-px-4 chai-py-2 chai-rounded-full chai-text-sm"
+          style="background:rgba(248,113,113,0.15);color:#f87171;border:1px solid rgba(248,113,113,0.3)">chai-md-*</span>
+    <span class="chai-px-4 chai-py-2 chai-rounded-full chai-text-sm"
+          style="background:rgba(167,139,250,0.15);color:#a78bfa;border:1px solid rgba(167,139,250,0.3)">chai-dark-*</span>
+  </div>
+</div>
+
+<div class="chai-px-8 chai-py-12" style="max-width:1100px;margin:0 auto">
+
+  <!-- ── SECTION: HOVER STATES ── -->
+  <div class="chai-flex chai-items-center chai-gap-3 chai-mb-8">
+    <div class="chai-text-sm chai-font-bold" style="color:#e8c547;letter-spacing:0.1em;text-transform:uppercase">// hover states</div>
+    <div style="flex:1;height:1px;background:#e5e7eb"></div>
+  </div>
+
+  <div class="chai-bg-white chai-rounded-xl chai-p-8 chai-shadow chai-mb-6">
+    <p class="chai-text-sm chai-mb-6" style="color:#6b7280">Hover over each button — styles applied by <code style="color:#e8c547">chai-hover-*</code> classes via JavaScript event listeners.</p>
+    <div class="chai-flex chai-gap-4 chai-flex-wrap">
+      <button class="chai-px-6 chai-py-3 chai-rounded-lg chai-font-bold chai-text-sm chai-cursor-pointer chai-transition
+                     chai-bg-black chai-text-white chai-hover-bg-blue">
+        chai-hover-bg-blue
+      </button>
+      <button class="chai-px-6 chai-py-3 chai-rounded-lg chai-font-bold chai-text-sm chai-cursor-pointer chai-transition
+                     chai-bg-white chai-border chai-hover-bg-black chai-hover-text-white">
+        chai-hover-bg-black
+      </button>
+      <button class="chai-px-6 chai-py-3 chai-rounded-full chai-font-bold chai-text-sm chai-cursor-pointer chai-transition
+                     chai-bg-blue chai-text-white chai-hover-bg-green">
+        chai-hover-bg-green
+      </button>
+      <button class="chai-px-6 chai-py-3 chai-rounded-lg chai-font-bold chai-text-sm chai-cursor-pointer chai-transition
+                     chai-bg-red chai-text-white chai-hover-opacity-70">
+        chai-hover-opacity-70
+      </button>
+    </div>
+  </div>
+
+  <!-- ── SECTION: GROUP HOVER ── -->
+  <div class="chai-flex chai-items-center chai-gap-3 chai-mb-8">
+    <div class="chai-text-sm chai-font-bold" style="color:#e8c547;letter-spacing:0.1em;text-transform:uppercase">// group hover</div>
+    <div style="flex:1;height:1px;background:#e5e7eb"></div>
+  </div>
+
+  <div class="chai-bg-white chai-rounded-xl chai-p-8 chai-shadow chai-mb-6">
+    <p class="chai-text-sm chai-mb-6" style="color:#6b7280">Hover the card — child elements react via <code style="color:#e8c547">chai-group</code> + <code style="color:#e8c547">chai-group-hover-*</code>.</p>
+    <div class="chai-flex chai-gap-4 chai-flex-wrap">
+
+      <div class="chai-group chai-bg-white chai-border chai-rounded-xl chai-p-6 chai-cursor-pointer chai-transition chai-shadow
+                  chai-hover-shadow-xl" style="flex:1;min-width:200px">
+        <div class="chai-w-12 chai-h-12 chai-rounded-full chai-flex chai-items-center chai-justify-center chai-mb-4 chai-transition
+                    chai-group-hover-bg-blue" style="background:#f3f4f6">
+          <span style="font-size:20px">★</span>
+        </div>
+        <div class="chai-font-bold chai-text-base chai-mb-2 chai-transition chai-group-hover-text-blue" style="color:#111">Hover this card</div>
+        <div class="chai-text-sm" style="color:#6b7280">The icon and title change colour on parent hover.</div>
+      </div>
+
+      <div class="chai-group chai-rounded-xl chai-p-6 chai-cursor-pointer chai-transition chai-shadow
+                  chai-hover-shadow-xl chai-bg-black" style="flex:1;min-width:200px">
+        <div class="chai-text-sm chai-mb-3 chai-transition chai-group-hover-text-yellow" style="color:#555;letter-spacing:0.1em;text-transform:uppercase">project</div>
+        <div class="chai-font-bold chai-text-xl chai-text-white chai-mb-2">Arjuna Agri</div>
+        <div class="chai-text-sm chai-transition chai-group-hover-text-white" style="color:#444">AI-powered precision agriculture platform.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── SECTION: ANIMATIONS ── -->
+  <div class="chai-flex chai-items-center chai-gap-3 chai-mb-8">
+    <div class="chai-text-sm chai-font-bold" style="color:#e8c547;letter-spacing:0.1em;text-transform:uppercase">// animations</div>
+    <div style="flex:1;height:1px;background:#e5e7eb"></div>
+  </div>
+
+  <div class="chai-bg-white chai-rounded-xl chai-p-8 chai-shadow chai-mb-6">
+    <p class="chai-text-sm chai-mb-8" style="color:#6b7280">All animations via <code style="color:#e8c547">chai-animate-*</code> — keyframes injected once by chai.js.</p>
+    <div class="chai-flex chai-gap-12 chai-items-center chai-flex-wrap">
+      <div class="chai-flex chai-flex-col chai-items-center chai-gap-3">
+        <div class="chai-w-12 chai-h-12 chai-rounded-full chai-bg-blue chai-animate-spin"></div>
+        <span class="chai-text-sm" style="color:#6b7280">chai-animate-spin</span>
+      </div>
+      <div class="chai-flex chai-flex-col chai-items-center chai-gap-3">
+        <div class="chai-w-12 chai-h-12 chai-rounded-full chai-bg-red chai-animate-ping"></div>
+        <span class="chai-text-sm" style="color:#6b7280">chai-animate-ping</span>
+      </div>
+      <div class="chai-flex chai-flex-col chai-items-center chai-gap-3">
+        <div class="chai-w-12 chai-h-12 chai-rounded-xl chai-bg-green chai-animate-pulse"></div>
+        <span class="chai-text-sm" style="color:#6b7280">chai-animate-pulse</span>
+      </div>
+      <div class="chai-flex chai-flex-col chai-items-center chai-gap-3">
+        <div class="chai-w-12 chai-h-12 chai-rounded-xl chai-bg-amber chai-animate-bounce"></div>
+        <span class="chai-text-sm" style="color:#6b7280">chai-animate-bounce</span>
+      </div>
+      <div class="chai-flex chai-flex-col chai-items-center chai-gap-3">
+        <div class="chai-px-4 chai-py-2 chai-rounded-lg chai-bg-purple chai-text-white chai-text-sm chai-font-bold chai-animate-fade-in">
+          Hello
+        </div>
+        <span class="chai-text-sm" style="color:#6b7280">chai-animate-fade-in</span>
+      </div>
+      <div class="chai-flex chai-flex-col chai-items-center chai-gap-3">
+        <div class="chai-px-4 chai-py-2 chai-rounded-lg chai-bg-black chai-text-white chai-text-sm chai-font-bold chai-animate-slide-up">
+          Slide up
+        </div>
+        <span class="chai-text-sm" style="color:#6b7280">chai-animate-slide-up</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION: RESPONSIVE ── -->
+  <div class="chai-flex chai-items-center chai-gap-3 chai-mb-8">
+    <div class="chai-text-sm chai-font-bold" style="color:#e8c547;letter-spacing:0.1em;text-transform:uppercase">// responsive</div>
+    <div style="flex:1;height:1px;background:#e5e7eb"></div>
+  </div>
+
+  <div class="chai-bg-white chai-rounded-xl chai-p-8 chai-shadow chai-mb-6">
+    <p class="chai-text-sm chai-mb-6" style="color:#6b7280">Resize the window — padding and background change at breakpoints using <code style="color:#e8c547">chai-sm-*</code>, <code style="color:#e8c547">chai-md-*</code>, <code style="color:#e8c547">chai-lg-*</code>.</p>
+    <div class="chai-p-4 chai-bg-red chai-text-white chai-rounded-lg chai-text-sm chai-font-bold chai-text-center
+                chai-sm-bg-blue chai-md-bg-green chai-lg-bg-purple">
+      &lt;640px = red · sm = blue · md = green · lg = purple
+    </div>
+    <div class="chai-mt-4 chai-p-4 chai-rounded-lg chai-text-sm chai-font-bold
+                chai-p-2 chai-md-p-8 chai-bg-black chai-text-white">
+      Padding grows at md breakpoint (chai-md-p-8)
+    </div>
+  </div>
+
+  <!-- ── SECTION: DARK MODE ── -->
+  <div class="chai-flex chai-items-center chai-gap-3 chai-mb-8">
+    <div class="chai-text-sm chai-font-bold" style="color:#e8c547;letter-spacing:0.1em;text-transform:uppercase">// dark mode</div>
+    <div style="flex:1;height:1px;background:#e5e7eb"></div>
+  </div>
+
+  <div class="chai-bg-white chai-dark-bg-black chai-rounded-xl chai-p-8 chai-shadow chai-mb-6 chai-border">
+    <p class="chai-text-sm chai-mb-4 chai-dark-text-white" style="color:#6b7280">
+      This card detects <code style="color:#e8c547">prefers-color-scheme: dark</code> and applies <code style="color:#e8c547">chai-dark-*</code> classes automatically.
+    </p>
+    <div class="chai-flex chai-gap-4">
+      <div class="chai-p-4 chai-rounded-lg chai-text-sm chai-bg-gray chai-dark-bg-white chai-dark-text-black chai-text-white">
+        chai-dark-bg-white
+      </div>
+      <div class="chai-p-4 chai-rounded-lg chai-text-sm chai-bg-white chai-border chai-dark-bg-black chai-dark-text-white" style="color:#111">
+        chai-dark-bg-black
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION: COMPONENTS ── -->
+  <div class="chai-flex chai-items-center chai-gap-3 chai-mb-8">
+    <div class="chai-text-sm chai-font-bold" style="color:#e8c547;letter-spacing:0.1em;text-transform:uppercase">// real components</div>
+    <div style="flex:1;height:1px;background:#e5e7eb"></div>
+  </div>
+
+  <div class="chai-flex chai-gap-6 chai-mb-6 chai-flex-wrap">
+
+    <!-- Profile card -->
+    <div class="chai-bg-white chai-rounded-xl chai-shadow-lg chai-overflow-hidden" style="flex:1;min-width:260px">
+      <div class="chai-bg-black chai-p-6">
+        <div class="chai-flex chai-items-center chai-gap-4">
+          <div class="chai-rounded-full chai-flex chai-items-center chai-justify-center chai-font-bold chai-text-black"
+               style="width:52px;height:52px;background:#e8c547;font-size:18px;flex-shrink:0">NK</div>
+          <div>
+            <div class="chai-text-white chai-font-bold chai-text-base">Nawazish Khan</div>
+            <div class="chai-text-sm" style="color:#888;margin-top:2px">Full-stack Developer</div>
+          </div>
+        </div>
+      </div>
+      <div class="chai-p-6">
+        <div class="chai-flex chai-gap-2 chai-flex-wrap chai-mb-4">
+          <span class="chai-px-3 chai-py-1 chai-rounded-full chai-font-bold" style="background:#dbeafe;color:#1e40af;font-size:11px">Next.js</span>
+          <span class="chai-px-3 chai-py-1 chai-rounded-full chai-font-bold" style="background:#dcfce7;color:#166534;font-size:11px">TypeScript</span>
+          <span class="chai-px-3 chai-py-1 chai-rounded-full chai-font-bold" style="background:#fef9c3;color:#854d0e;font-size:11px">Node.js</span>
+        </div>
+        <div style="height:1px;background:#f3f4f6;margin-bottom:16px"></div>
+        <div class="chai-flex chai-flex-col chai-gap-3">
+          <div class="chai-flex chai-justify-between chai-items-center">
+            <span class="chai-text-sm" style="color:#6b7280">Portfolio</span>
+            <span class="chai-text-sm chai-font-bold" style="color:#111">nawazishkhan.in</span>
+          </div>
+          <div class="chai-flex chai-justify-between chai-items-center">
+            <span class="chai-text-sm" style="color:#6b7280">GitHub</span>
+            <span class="chai-text-sm chai-font-bold" style="color:#111">nawazish2</span>
+          </div>
+        </div>
+        <button class="chai-w-full chai-mt-6 chai-py-3 chai-rounded-lg chai-font-bold chai-text-sm chai-cursor-pointer chai-transition chai-bg-black chai-text-white chai-hover-bg-blue"
+                style="border:none">
+          View Profile
+        </button>
+      </div>
+    </div>
+
+    <!-- Notifications -->
+    <div class="chai-bg-white chai-rounded-xl chai-shadow chai-overflow-hidden" style="flex:1;min-width:260px">
+      <div class="chai-flex chai-justify-between chai-items-center chai-px-6 chai-py-4" style="border-bottom:1px solid #f3f4f6">
+        <span class="chai-font-bold chai-text-base" style="color:#111">Notifications</span>
+        <span class="chai-rounded-full chai-font-bold" style="background:#ef4444;color:#fff;font-size:10px;padding:2px 7px">3</span>
+      </div>
+      <div class="chai-flex chai-flex-col">
+        <div class="chai-group chai-flex chai-gap-3 chai-px-6 chai-py-4 chai-items-start chai-cursor-pointer chai-transition chai-hover-bg-blue"
+             style="border-bottom:1px solid #f9fafb">
+          <div class="chai-rounded-full chai-flex chai-items-center chai-justify-center" style="width:36px;height:36px;background:#dbeafe;flex-shrink:0">★</div>
+          <div>
+            <div class="chai-font-bold chai-text-sm chai-group-hover-text-white" style="color:#111">New bounty posted</div>
+            <div class="chai-text-sm chai-group-hover-text-white" style="color:#6b7280">ChaiCode HQ · 2 hrs ago</div>
+          </div>
+        </div>
+        <div class="chai-group chai-flex chai-gap-3 chai-px-6 chai-py-4 chai-items-start chai-cursor-pointer chai-transition chai-hover-bg-green"
+             style="border-bottom:1px solid #f9fafb">
+          <div class="chai-rounded-full chai-flex chai-items-center chai-justify-center" style="width:36px;height:36px;background:#dcfce7;flex-shrink:0">✓</div>
+          <div>
+            <div class="chai-font-bold chai-text-sm chai-group-hover-text-white" style="color:#111">Assignment submitted</div>
+            <div class="chai-text-sm chai-group-hover-text-white" style="color:#6b7280">GitHub Classroom · 5 hrs ago</div>
+          </div>
+        </div>
+        <div class="chai-group chai-flex chai-gap-3 chai-px-6 chai-py-4 chai-items-start chai-cursor-pointer chai-transition chai-hover-bg-amber">
+          <div class="chai-rounded-full chai-flex chai-items-center chai-justify-center" style="width:36px;height:36px;background:#fef9c3;flex-shrink:0">!</div>
+          <div>
+            <div class="chai-font-bold chai-text-sm chai-group-hover-text-white" style="color:#111">Deadline in 24hrs</div>
+            <div class="chai-text-sm chai-group-hover-text-white" style="color:#6b7280">ChaiTailwind · 22 Mar</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="chai-flex chai-flex-col chai-gap-4" style="flex:1;min-width:160px">
+      <div class="chai-bg-white chai-rounded-xl chai-p-6 chai-shadow chai-transition chai-hover-shadow-xl chai-cursor-pointer">
+        <div class="chai-text-sm" style="color:#6b7280;margin-bottom:6px">utilities</div>
+        <div class="chai-font-bold" style="font-size:32px;color:#111">42+</div>
+        <div class="chai-text-sm chai-mt-2" style="color:#22c55e;font-size:11px">↑ supported</div>
+      </div>
+      <div class="chai-bg-white chai-rounded-xl chai-p-6 chai-shadow chai-transition chai-hover-shadow-xl chai-cursor-pointer">
+        <div class="chai-text-sm" style="color:#6b7280;margin-bottom:6px">file size</div>
+        <div class="chai-font-bold" style="font-size:32px;color:#111">~4kb</div>
+        <div class="chai-text-sm chai-mt-2" style="color:#3b82f6;font-size:11px">minified</div>
+      </div>
+      <div class="chai-bg-white chai-rounded-xl chai-p-6 chai-shadow chai-transition chai-hover-shadow-xl chai-cursor-pointer">
+        <div class="chai-text-sm" style="color:#6b7280;margin-bottom:6px">deps</div>
+        <div class="chai-font-bold" style="font-size:32px;color:#111">0</div>
+        <div class="chai-text-sm chai-mt-2" style="color:#f59e0b;font-size:11px">pure JS</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION: TRANSITIONS & TRANSFORMS ── -->
+  <div class="chai-flex chai-items-center chai-gap-3 chai-mb-8">
+    <div class="chai-text-sm chai-font-bold" style="color:#e8c547;letter-spacing:0.1em;text-transform:uppercase">// transitions + transforms</div>
+    <div style="flex:1;height:1px;background:#e5e7eb"></div>
+  </div>
+
+  <div class="chai-bg-white chai-rounded-xl chai-p-8 chai-shadow chai-mb-6">
+    <div class="chai-flex chai-gap-6 chai-flex-wrap chai-items-center">
+      <div class="chai-flex chai-flex-col chai-items-center chai-gap-3">
+        <div class="chai-w-16 chai-h-16 chai-rounded-xl chai-bg-blue chai-cursor-pointer chai-transition
+                    chai-hover-scale-110" style="--chai-scale:1.1">
+        </div>
+        <span class="chai-text-sm" style="color:#6b7280">hover to scale</span>
+      </div>
+      <button class="chai-px-6 chai-py-3 chai-rounded-lg chai-font-bold chai-text-sm chai-cursor-pointer
+                     chai-bg-purple chai-text-white chai-transition chai-hover-bg-indigo chai-hover-shadow-lg">
+        Smooth colour + shadow
+      </button>
+      <button class="chai-px-6 chai-py-3 chai-rounded-full chai-font-bold chai-text-sm chai-cursor-pointer
+                     chai-border chai-bg-white chai-transition-colors chai-hover-bg-black chai-hover-text-white">
+        chai-transition-colors
+      </button>
+      <div class="chai-px-6 chai-py-3 chai-rounded-lg chai-bg-green chai-text-white chai-text-sm chai-font-bold chai-animate-fade-in">
+        chai-animate-fade-in
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="chai-bg-black chai-px-8 chai-py-8 chai-flex chai-justify-between chai-items-center chai-flex-wrap chai-gap-4">
+  <div class="chai-text-sm" style="color:#555">
+    Built with <span style="color:#e8c547">ChaiTailwind</span> — ChaiCode HQ Bounty 2026
+  </div>
+  <div class="chai-flex chai-gap-6">
+    <a href="index.html" class="chai-text-sm chai-transition chai-hover-text-white" style="color:#555">Home</a>
+    <a href="https://github.com/nawazish2/chai-tailwind" class="chai-text-sm chai-transition chai-hover-text-white" style="color:#555" target="_blank">GitHub</a>
+  </div>
+</div>
+
+<div class="devtools-tip" onclick="this.remove()">
+  Press Cmd+Option+I → Console → paste: document.querySelectorAll('[style]').length ×
+</div>
+
+<!-- THE ENGINE — always last -->
+<script src="chai.js"></script>
+</body>
+</html>

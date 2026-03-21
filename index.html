@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChaiTailwind — Utility-first CSS. Zero build step.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --bg2: #111111;
+    --bg3: #1a1a1a;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.15);
+    --text: #f0ede8;
+    --muted: #666;
+    --muted2: #999;
+    --accent: #e8c547;
+    --accent2: #c9a832;
+    --green: #4ade80;
+    --blue: #60a5fa;
+    --red: #f87171;
+    --mono: 'DM Mono', monospace;
+    --serif: 'Instrument Serif', Georgia, serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    height: 56px;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    letter-spacing: 0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .nav-logo .chai { color: var(--accent); }
+  .nav-links { display: flex; align-items: center; gap: 32px; }
+  .nav-links a {
+    font-size: 12px;
+    color: var(--muted2);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    font-size: 12px;
+    padding: 7px 16px;
+    background: var(--accent);
+    color: #000;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: var(--mono);
+    font-weight: 500;
+    text-decoration: none;
+    transition: background .2s;
+  }
+  .nav-cta:hover { background: var(--accent2); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 100px 40px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black, transparent);
+  }
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 400px;
+    background: radial-gradient(ellipse, rgba(232,197,71,0.06) 0%, transparent 70%);
+    top: 30%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 24px; height: 1px;
+    background: var(--accent);
+  }
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(42px, 6vw, 80px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    max-width: 800px;
+    margin-bottom: 8px;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-sub {
+    font-size: 14px;
+    color: var(--muted2);
+    max-width: 480px;
+    margin: 24px 0 48px;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+  .hero-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background: var(--accent);
+    color: #000;
+    border: none;
+    border-radius: 4px;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background .2s, transform .15s;
+  }
+  .btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background: transparent;
+    color: var(--muted2);
+    border: 1px solid var(--border2);
+    border-radius: 4px;
+    font-family: var(--mono);
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: color .2s, border-color .2s;
+  }
+  .btn-ghost:hover { color: var(--text); border-color: rgba(255,255,255,0.3); }
+
+  /* ── CODE STRIP ── */
+  .code-strip {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 40px;
+    overflow: hidden;
+    position: relative;
+  }
+  .code-scroll {
+    display: flex;
+    gap: 40px;
+    white-space: nowrap;
+    animation: marquee 28s linear infinite;
+  }
+  .code-scroll span { color: var(--muted); font-size: 12px; }
+  .code-scroll span .prop { color: var(--blue); }
+  .code-scroll span .val { color: var(--green); }
+  .code-scroll span .arrow { color: var(--muted); }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ── HOW IT WORKS ── */
+  .section { padding: 100px 40px; max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(28px, 3vw, 44px);
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--text);
+    margin-bottom: 48px;
+  }
+  .section-title em { font-style: italic; color: var(--accent); }
+
+  .how-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .how-step {
+    background: var(--bg);
+    padding: 36px 32px;
+    position: relative;
+  }
+  .how-step:hover { background: var(--bg2); }
+  .step-n {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    margin-bottom: 16px;
+  }
+  .step-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+  .step-desc { font-size: 13px; color: var(--muted2); line-height: 1.7; font-weight: 300; }
+  .step-code {
+    margin-top: 20px;
+    padding: 14px 16px;
+    background: var(--bg3);
+    border-radius: 6px;
+    font-size: 12px;
+    color: var(--muted2);
+    border: 1px solid var(--border);
+    line-height: 1.8;
+  }
+  .k { color: var(--blue); }
+  .v { color: var(--green); }
+  .c { color: var(--muted); }
+  .s { color: var(--accent); }
+  .t { color: var(--red); }
+
+  /* ── PLAYGROUND ── */
+  .playground-wrap {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .playground-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 40px;
+  }
+  .pg-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-top: 48px;
+  }
+  .pg-left { display: flex; flex-direction: column; gap: 12px; }
+  .pg-label { font-size: 11px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px; }
+  .pg-input {
+    width: 100%;
+    padding: 12px 16px;
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: 6px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text);
+    outline: none;
+    transition: border-color .2s;
+  }
+  .pg-input:focus { border-color: var(--accent); }
+  .pg-btn {
+    padding: 11px 20px;
+    background: var(--accent);
+    color: #000;
+    border: none;
+    border-radius: 6px;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background .2s;
+    align-self: flex-start;
+  }
+  .pg-btn:hover { background: var(--accent2); }
+  .pg-right { display: flex; flex-direction: column; gap: 12px; }
+  .preview-box {
+    min-height: 140px;
+    border: 1px dashed var(--border2);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    color: var(--muted);
+    transition: all .3s ease;
+    padding: 24px;
+    text-align: center;
+  }
+  .output-pre {
+    padding: 14px 16px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 12px;
+    color: var(--green);
+    min-height: 56px;
+    white-space: pre-wrap;
+    line-height: 1.7;
+  }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    padding: 5px 12px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 11px;
+    color: var(--muted2);
+    cursor: pointer;
+    transition: all .15s;
+    font-family: var(--mono);
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── UTILITIES GRID ── */
+  .utils-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .util-card {
+    background: var(--bg);
+    padding: 28px 24px;
+    transition: background .2s;
+  }
+  .util-card:hover { background: var(--bg2); }
+  .util-cat {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+  .util-list { display: flex; flex-direction: column; gap: 6px; }
+  .util-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 12px;
+  }
+  .util-class { color: var(--blue); font-family: var(--mono); }
+  .util-result { color: var(--muted); font-family: var(--mono); font-size: 11px; text-align: right; }
+
+  /* ── INSTALL ── */
+  .install-block {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .install-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg3);
+  }
+  .install-dots { display: flex; gap: 6px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-r { background: #ff5f57; }
+  .dot-y { background: #febc2e; }
+  .dot-g { background: #28c840; }
+  .install-filename { font-size: 11px; color: var(--muted); }
+  .install-body { padding: 24px; }
+  .install-body pre { font-size: 13px; line-height: 1.9; }
+  .copy-btn {
+    padding: 6px 14px;
+    background: transparent;
+    border: 1px solid var(--border2);
+    border-radius: 4px;
+    color: var(--muted2);
+    font-family: var(--mono);
+    font-size: 11px;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── DEMO SHOWCASE ── */
+  .demo-wrap {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 48px;
+  }
+  .demo-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg3);
+  }
+  .demo-url {
+    flex: 1;
+    font-size: 11px;
+    color: var(--muted);
+    text-align: center;
+  }
+  .demo-body { padding: 32px; }
+
+  /* Demo content — using chai-like preview classes */
+  .demo-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    max-width: 380px;
+    margin: 0 auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+  .demo-card-header {
+    background: #111;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .demo-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-weight: 500;
+    font-size: 14px;
+    color: #000;
+  }
+  .demo-card-name { color: #fff; font-size: 15px; font-weight: 500; }
+  .demo-card-sub { color: #666; font-size: 12px; margin-top: 2px; font-family: var(--mono); }
+  .demo-card-body { padding: 24px; }
+  .demo-tag {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-family: var(--mono);
+    margin-right: 6px;
+    margin-bottom: 12px;
+  }
+  .demo-stat-row { display: flex; gap: 12px; margin-top: 16px; }
+  .demo-stat {
+    flex: 1;
+    padding: 12px;
+    background: #f9fafb;
+    border-radius: 8px;
+    text-align: center;
+  }
+  .demo-stat-n { font-size: 20px; font-weight: 600; color: #111; }
+  .demo-stat-l { font-size: 10px; color: #999; font-family: var(--mono); margin-top: 2px; }
+
+  /* annotations */
+  .demo-annotation {
+    position: absolute;
+    font-size: 10px;
+    color: var(--accent);
+    font-family: var(--mono);
+    white-space: nowrap;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 48px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .footer-left { font-size: 12px; color: var(--muted); }
+  .footer-left .chai { color: var(--accent); }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { font-size: 12px; color: var(--muted); text-decoration: none; transition: color .2s; }
+  .footer-links a:hover { color: var(--text); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-tag   { animation: fadeUp .5s ease both; animation-delay: .1s; }
+  .hero-title { animation: fadeUp .6s ease both; animation-delay: .2s; }
+  .hero-sub   { animation: fadeUp .6s ease both; animation-delay: .35s; }
+  .hero-actions { animation: fadeUp .6s ease both; animation-delay: .5s; }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 90px 20px 60px; }
+    .section { padding: 60px 20px; }
+    .how-grid { grid-template-columns: 1fr; }
+    .pg-grid { grid-template-columns: 1fr; }
+    .utils-grid { grid-template-columns: 1fr 1fr; }
+    footer { padding: 32px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <span style="color:var(--muted)">&lt;</span><span class="chai">chai</span><span style="color:var(--muted)">/&gt;</span>
+    &nbsp;ChaiTailwind
+  </div>
+  <div class="nav-links">
+    <a href="#how">How it works</a>
+    <a href="#utilities">Utilities</a>
+    <a href="#playground">Playground</a>
+    <a href="#install">Install</a>
+    <a href="demo.html">Demo</a>
+  </div>
+  <a href="https://github.com/nawazish2/chai-tailwind" class="nav-cta" target="_blank">GitHub →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div style="position:relative;z-index:2">
+    <div class="hero-tag">Web Dev Cohort 2026 · ChaiCode HQ</div>
+    <h1 class="hero-title">
+      Utility-first CSS.<br>
+      <em>Zero build step.</em>
+    </h1>
+    <p class="hero-sub">
+      Write <code style="color:var(--accent);background:rgba(232,197,71,0.1);padding:1px 6px;border-radius:3px">chai-*</code> class names in your HTML.
+      ChaiTailwind scans your DOM and converts them to inline styles at runtime.
+      No npm. No config. No compilation.
+    </p>
+    <div class="hero-actions">
+      <a href="#playground" class="btn-primary">Try the playground</a>
+      <a href="#install" class="btn-ghost">Get started →</a>
+    </div>
+  </div>
+</section>
+
+<!-- SCROLLING CODE STRIP -->
+<div class="code-strip">
+  <div class="code-scroll" id="strip"></div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div id="how">
+<div class="section">
+  <div class="section-label">// how it works</div>
+  <h2 class="section-title">Three steps.<br><em>One script tag.</em></h2>
+  <div class="how-grid">
+    <div class="how-step">
+      <div class="step-n">01 / SCAN</div>
+      <div class="step-title">DOM traversal at load</div>
+      <div class="step-desc">After DOMContentLoaded fires, ChaiTailwind queries every element on the page and inspects each class name.</div>
+      <div class="step-code"><span class="c">// walks every element</span>
+<span class="k">document</span>.<span class="v">querySelectorAll</span>(<span class="s">'*'</span>)
+  .<span class="v">forEach</span>(el => <span class="v">inspect</span>(el))</div>
+    </div>
+    <div class="how-step">
+      <div class="step-n">02 / PARSE</div>
+      <div class="step-title">Class name → CSS property</div>
+      <div class="step-desc">Each <code style="color:var(--accent)">chai-*</code> class is split into a property key and value, then matched against a rules map.</div>
+      <div class="step-code"><span class="c">// chai-p-4 → prop: p, val: 4</span>
+<span class="k">const</span> prop = raw.<span class="v">slice</span>(<span class="t">0</span>, dash)
+<span class="k">const</span> val  = raw.<span class="v">slice</span>(dash + <span class="t">1</span>)</div>
+    </div>
+    <div class="how-step">
+      <div class="step-n">03 / APPLY</div>
+      <div class="step-title">Inline styles injected</div>
+      <div class="step-desc">The resolved style object is merged into the element's inline style. The <code style="color:var(--accent)">chai-*</code> class is then removed.</div>
+      <div class="step-code"><span class="c">// merge and clean up</span>
+Object.<span class="v">assign</span>(el.<span class="k">style</span>, styles)
+el.classList.<span class="v">remove</span>(cls)</div>
+    </div>
+    <div class="how-step">
+      <div class="step-n">04 / RESULT</div>
+      <div class="step-title">Pure inline styles remain</div>
+      <div class="step-desc">Your HTML is clean. No framework classes left in the DOM — just native <code style="color:var(--accent)">style=""</code> attributes the browser renders directly.</div>
+      <div class="step-code"><span class="c">&lt;!-- before --&gt;</span>
+<span class="k">&lt;div</span> class=<span class="s">"chai-p-4 chai-bg-blue"</span><span class="k">&gt;</span>
+<span class="c">&lt;!-- after --&gt;</span>
+<span class="k">&lt;div</span> <span class="v">style</span>=<span class="s">"padding:16px;background:#3b82f6"</span><span class="k">&gt;</span></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- PLAYGROUND -->
+<div class="playground-wrap" id="playground">
+<div class="playground-inner">
+  <div class="section-label">// live playground</div>
+  <h2 class="section-title">Type a class.<br><em>See the style.</em></h2>
+  <div class="pg-grid">
+    <div class="pg-left">
+      <div>
+        <div class="pg-label">class name</div>
+        <input class="pg-input" id="pg-input" type="text" placeholder="chai-p-6  or  chai-bg-blue" spellcheck="false">
+      </div>
+      <button class="pg-btn" onclick="runPlayground()">Apply →</button>
+      <div>
+        <div class="pg-label" style="margin-bottom:10px">try these</div>
+        <div class="chip-row" id="chips"></div>
+      </div>
+    </div>
+    <div class="pg-right">
+      <div>
+        <div class="pg-label">preview</div>
+        <div class="preview-box" id="preview">Your element renders here</div>
+      </div>
+      <div>
+        <div class="pg-label">generated style</div>
+        <div class="output-pre" id="pg-out">// style output appears here</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- UTILITIES -->
+<div id="utilities">
+<div class="section">
+  <div class="section-label">// supported utilities</div>
+  <h2 class="section-title">Everything you need.<br><em>Nothing you don't.</em></h2>
+  <div class="utils-grid">
+    <div class="util-card">
+      <div class="util-cat">Spacing</div>
+      <div class="util-list">
+        <div class="util-row"><span class="util-class">chai-p-4</span><span class="util-result">padding: 16px</span></div>
+        <div class="util-row"><span class="util-class">chai-px-6</span><span class="util-result">padding-left/right: 24px</span></div>
+        <div class="util-row"><span class="util-class">chai-py-3</span><span class="util-result">padding-top/bottom: 12px</span></div>
+        <div class="util-row"><span class="util-class">chai-m-4</span><span class="util-result">margin: 16px</span></div>
+        <div class="util-row"><span class="util-class">chai-mt-8</span><span class="util-result">margin-top: 32px</span></div>
+        <div class="util-row"><span class="util-class">chai-gap-4</span><span class="util-result">gap: 16px</span></div>
+      </div>
+    </div>
+    <div class="util-card">
+      <div class="util-cat">Colors</div>
+      <div class="util-list">
+        <div class="util-row"><span class="util-class">chai-bg-red</span><span class="util-result">background: #ef4444</span></div>
+        <div class="util-row"><span class="util-class">chai-bg-blue</span><span class="util-result">background: #3b82f6</span></div>
+        <div class="util-row"><span class="util-class">chai-bg-green</span><span class="util-result">background: #22c55e</span></div>
+        <div class="util-row"><span class="util-class">chai-text-white</span><span class="util-result">color: #ffffff</span></div>
+        <div class="util-row"><span class="util-class">chai-text-gray</span><span class="util-result">color: #6b7280</span></div>
+        <div class="util-row"><span class="util-class">chai-bg-[#ff6347]</span><span class="util-result">background: #ff6347</span></div>
+      </div>
+    </div>
+    <div class="util-card">
+      <div class="util-cat">Typography</div>
+      <div class="util-list">
+        <div class="util-row"><span class="util-class">chai-text-xl</span><span class="util-result">font-size: 20px</span></div>
+        <div class="util-row"><span class="util-class">chai-text-sm</span><span class="util-result">font-size: 14px</span></div>
+        <div class="util-row"><span class="util-class">chai-font-bold</span><span class="util-result">font-weight: bold</span></div>
+        <div class="util-row"><span class="util-class">chai-text-center</span><span class="util-result">text-align: center</span></div>
+        <div class="util-row"><span class="util-class">chai-uppercase</span><span class="util-result">text-transform: uppercase</span></div>
+        <div class="util-row"><span class="util-class">chai-underline</span><span class="util-result">text-decoration: underline</span></div>
+      </div>
+    </div>
+    <div class="util-card">
+      <div class="util-cat">Layout</div>
+      <div class="util-list">
+        <div class="util-row"><span class="util-class">chai-flex</span><span class="util-result">display: flex</span></div>
+        <div class="util-row"><span class="util-class">chai-flex-col</span><span class="util-result">flex-direction: column</span></div>
+        <div class="util-row"><span class="util-class">chai-items-center</span><span class="util-result">align-items: center</span></div>
+        <div class="util-row"><span class="util-class">chai-justify-between</span><span class="util-result">justify-content: space-between</span></div>
+        <div class="util-row"><span class="util-class">chai-hidden</span><span class="util-result">display: none</span></div>
+        <div class="util-row"><span class="util-class">chai-block</span><span class="util-result">display: block</span></div>
+      </div>
+    </div>
+    <div class="util-card">
+      <div class="util-cat">Borders</div>
+      <div class="util-list">
+        <div class="util-row"><span class="util-class">chai-border</span><span class="util-result">border: 1px solid #d1d5db</span></div>
+        <div class="util-row"><span class="util-class">chai-rounded</span><span class="util-result">border-radius: 6px</span></div>
+        <div class="util-row"><span class="util-class">chai-rounded-lg</span><span class="util-result">border-radius: 12px</span></div>
+        <div class="util-row"><span class="util-class">chai-rounded-full</span><span class="util-result">border-radius: 9999px</span></div>
+        <div class="util-row"><span class="util-class">chai-shadow</span><span class="util-result">box-shadow: 0 1px 3px ...</span></div>
+        <div class="util-row"><span class="util-class">chai-shadow-lg</span><span class="util-result">box-shadow: 0 10px 15px ...</span></div>
+      </div>
+    </div>
+    <div class="util-card">
+      <div class="util-cat">Sizing</div>
+      <div class="util-list">
+        <div class="util-row"><span class="util-class">chai-w-full</span><span class="util-result">width: 100%</span></div>
+        <div class="util-row"><span class="util-class">chai-h-full</span><span class="util-result">height: 100%</span></div>
+        <div class="util-row"><span class="util-class">chai-w-16</span><span class="util-result">width: 64px</span></div>
+        <div class="util-row"><span class="util-class">chai-h-12</span><span class="util-result">height: 48px</span></div>
+        <div class="util-row"><span class="util-class">chai-opacity-50</span><span class="util-result">opacity: 0.5</span></div>
+        <div class="util-row"><span class="util-class">chai-cursor-pointer</span><span class="util-result">cursor: pointer</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- INSTALL -->
+<div id="install">
+<div class="section">
+  <div class="section-label">// get started</div>
+  <h2 class="section-title">One line.<br><em>That's it.</em></h2>
+
+  <div class="install-block">
+    <div class="install-header">
+      <div class="install-dots">
+        <div class="dot dot-r"></div>
+        <div class="dot dot-y"></div>
+        <div class="dot dot-g"></div>
+      </div>
+      <span class="install-filename">index.html</span>
+      <button class="copy-btn" onclick="copyInstall(this)">copy</button>
+    </div>
+    <div class="install-body">
+      <pre id="install-code"><span class="c">&lt;!-- 1. Write chai-* classes in your HTML --&gt;</span>
+<span class="k">&lt;div</span> class=<span class="s">"chai-p-6 chai-bg-blue chai-text-white chai-rounded-lg"</span><span class="k">&gt;</span>
+  Hello ChaiTailwind
+<span class="k">&lt;/div&gt;</span>
+
+<span class="c">&lt;!-- 2. Drop in the script at the end of body --&gt;</span>
+<span class="k">&lt;script</span> src=<span class="s">"chai.js"</span><span class="k">&gt;&lt;/script&gt;</span>
+
+<span class="c">&lt;!-- That's it. No npm. No config. No build step. --&gt;</span></pre>
+    </div>
+  </div>
+
+  <!-- Demo showcase -->
+  <div class="demo-wrap">
+    <div class="demo-bar">
+      <div class="install-dots">
+        <div class="dot dot-r"></div>
+        <div class="dot dot-y"></div>
+        <div class="dot dot-g"></div>
+      </div>
+      <div class="demo-url">localhost:5500/demo.html</div>
+    </div>
+    <div class="demo-body" style="background:#f0f0f0">
+      <div class="demo-card">
+        <div class="demo-card-header">
+          <div class="demo-avatar">NA</div>
+          <div>
+            <div class="demo-card-name">Nawazish Khan</div>
+            <div class="demo-card-sub">Full-stack Developer</div>
+          </div>
+        </div>
+        <div class="demo-card-body">
+          <span class="demo-tag" style="background:#dcfce7;color:#166534">chai-rounded-full</span>
+          <span class="demo-tag" style="background:#dbeafe;color:#1e40af">chai-bg-blue</span>
+          <span class="demo-tag" style="background:#fef9c3;color:#854d0e">chai-text-sm</span>
+          <div class="demo-stat-row">
+            <div class="demo-stat">
+              <div class="demo-stat-n">42</div>
+              <div class="demo-stat-l">utilities</div>
+            </div>
+            <div class="demo-stat">
+              <div class="demo-stat-n">0</div>
+              <div class="demo-stat-l">dependencies</div>
+            </div>
+            <div class="demo-stat">
+              <div class="demo-stat-n">1</div>
+              <div class="demo-stat-l">script tag</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p style="text-align:center;margin-top:20px;font-size:11px;color:#999;font-family:var(--mono)">
+        ↑ Built entirely with chai-* classes. Zero other CSS.
+      </p>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    <span class="chai">ChaiTailwind</span> — Built for ChaiCode HQ Web Dev Cohort 2026
+  </div>
+  <div class="footer-links">
+    <a href="#how">How it works</a>
+    <a href="#utilities">Utilities</a>
+    <a href="#install">Install</a>
+  </div>
+</footer>
+
+<script>
+// ── Scrolling strip ──
+const pairs = [
+  ['chai-p-4','padding: 16px'],['chai-bg-blue','background: #3b82f6'],
+  ['chai-text-white','color: #ffffff'],['chai-rounded-lg','border-radius: 12px'],
+  ['chai-flex','display: flex'],['chai-font-bold','font-weight: bold'],
+  ['chai-m-6','margin: 24px'],['chai-shadow-md','box-shadow: 0 4px 6px...'],
+  ['chai-text-xl','font-size: 20px'],['chai-items-center','align-items: center'],
+  ['chai-justify-between','justify-content: space-between'],['chai-hidden','display: none'],
+  ['chai-border','border: 1px solid #d1d5db'],['chai-rounded-full','border-radius: 9999px'],
+  ['chai-gap-4','gap: 16px'],['chai-w-full','width: 100%'],
+];
+const strip = document.getElementById('strip');
+const double = [...pairs,...pairs];
+double.forEach(([cls,res])=>{
+  const s = document.createElement('span');
+  s.innerHTML = `<span class="prop">${cls}</span> <span class="arrow">→</span> <span class="val">${res}</span>`;
+  strip.appendChild(s);
+});
+
+// ── Playground chips ──
+const chips = [
+  'chai-p-8','chai-bg-blue','chai-bg-red','chai-rounded-full',
+  'chai-text-xl','chai-font-bold','chai-shadow-lg','chai-opacity-50'
+];
+const chipRow = document.getElementById('chips');
+chips.forEach(c => {
+  const d = document.createElement('div');
+  d.className = 'chip';
+  d.textContent = c;
+  d.onclick = () => { document.getElementById('pg-input').value = c; runPlayground(); };
+  chipRow.appendChild(d);
+});
+
+// ── Playground engine (mini) ──
+const SCALE = 4;
+const colors = {
+  red:'#ef4444',blue:'#3b82f6',green:'#22c55e',yellow:'#eab308',
+  orange:'#f97316',purple:'#a855f7',pink:'#ec4899',gray:'#6b7280',
+  white:'#ffffff',black:'#000000',slate:'#64748b',teal:'#14b8a6',
+  cyan:'#06b6d4',indigo:'#6366f1',amber:'#f59e0b',rose:'#f43f5e',
+};
+const fontSizes = {xs:'12px',sm:'14px',base:'16px',md:'16px',lg:'18px',xl:'20px','2xl':'24px','3xl':'30px','4xl':'36px'};
+
+function resolveColor(v) {
+  if(colors[v]) return colors[v];
+  if(v.startsWith('[')&&v.endsWith(']')) return v.slice(1,-1);
+  return v;
+}
+function pv(v){ const n=parseFloat(v); return isNaN(n)?null:n*SCALE+'px'; }
+
+const rules={
+  'p':v=>{const s=pv(v);return s?{padding:s}:null},
+  'px':v=>{const s=pv(v);return s?{paddingLeft:s,paddingRight:s}:null},
+  'py':v=>{const s=pv(v);return s?{paddingTop:s,paddingBottom:s}:null},
+  'pt':v=>{const s=pv(v);return s?{paddingTop:s}:null},
+  'pb':v=>{const s=pv(v);return s?{paddingBottom:s}:null},
+  'pl':v=>{const s=pv(v);return s?{paddingLeft:s}:null},
+  'pr':v=>{const s=pv(v);return s?{paddingRight:s}:null},
+  'm':v=>{const s=pv(v);return s?{margin:s}:null},
+  'mx':v=>{const s=pv(v);return s?{marginLeft:s,marginRight:s}:null},
+  'my':v=>{const s=pv(v);return s?{marginTop:s,marginBottom:s}:null},
+  'mt':v=>{const s=pv(v);return s?{marginTop:s}:null},
+  'mb':v=>{const s=pv(v);return s?{marginBottom:s}:null},
+  'ml':v=>{const s=pv(v);return s?{marginLeft:s}:null},
+  'mr':v=>{const s=pv(v);return s?{marginRight:s}:null},
+  'bg':v=>({backgroundColor:resolveColor(v)}),
+  'text':v=>{if(fontSizes[v])return{fontSize:fontSizes[v]};return{color:resolveColor(v)}},
+  'font':v=>{const m={bold:{fontWeight:'bold'},semibold:{fontWeight:'600'},normal:{fontWeight:'normal'},italic:{fontStyle:'italic'}};return m[v]||null},
+  'gap':v=>{const s=pv(v);return s?{gap:s}:null},
+  'w':v=>v==='full'?{width:'100%'}:{width:pv(v)||v},
+  'h':v=>v==='full'?{height:'100%'}:{height:pv(v)||v},
+  'opacity':v=>({opacity:parseFloat(v)/100}),
+  'flex':()=>({display:'flex'}),
+  'block':()=>({display:'block'}),
+  'hidden':()=>({display:'none'}),
+  'inline':()=>({display:'inline'}),
+  'inline-flex':()=>({display:'inline-flex'}),
+  'flex-col':()=>({flexDirection:'column'}),
+  'flex-row':()=>({flexDirection:'row'}),
+  'flex-wrap':()=>({flexWrap:'wrap'}),
+  'items-center':()=>({alignItems:'center'}),
+  'items-start':()=>({alignItems:'flex-start'}),
+  'items-end':()=>({alignItems:'flex-end'}),
+  'justify-center':()=>({justifyContent:'center'}),
+  'justify-between':()=>({justifyContent:'space-between'}),
+  'justify-end':()=>({justifyContent:'flex-end'}),
+  'border':()=>({border:'1px solid #d1d5db'}),
+  'rounded':()=>({borderRadius:'6px'}),
+  'rounded-sm':()=>({borderRadius:'3px'}),
+  'rounded-md':()=>({borderRadius:'8px'}),
+  'rounded-lg':()=>({borderRadius:'12px'}),
+  'rounded-xl':()=>({borderRadius:'16px'}),
+  'rounded-full':()=>({borderRadius:'9999px'}),
+  'shadow':()=>({boxShadow:'0 1px 3px rgba(0,0,0,0.12)'}),
+  'shadow-md':()=>({boxShadow:'0 4px 6px rgba(0,0,0,0.1)'}),
+  'shadow-lg':()=>({boxShadow:'0 10px 15px rgba(0,0,0,0.1)'}),
+  'text-center':()=>({textAlign:'center'}),
+  'text-left':()=>({textAlign:'left'}),
+  'text-right':()=>({textAlign:'right'}),
+  'uppercase':()=>({textTransform:'uppercase'}),
+  'lowercase':()=>({textTransform:'lowercase'}),
+  'capitalize':()=>({textTransform:'capitalize'}),
+  'underline':()=>({textDecoration:'underline'}),
+  'cursor-pointer':()=>({cursor:'pointer'}),
+  'relative':()=>({position:'relative'}),
+  'absolute':()=>({position:'absolute'}),
+  'overflow-hidden':()=>({overflow:'hidden'}),
+  'font-bold':()=>({fontWeight:'bold'}),
+  'font-semibold':()=>({fontWeight:'600'}),
+  'font-normal':()=>({fontWeight:'normal'}),
+};
+
+function applyClass(el, cls) {
+  const raw = cls.slice(5);
+  if(rules[raw]){const s=rules[raw]();if(s)Object.assign(el.style,s);return;}
+  const dash=raw.indexOf('-');
+  if(dash===-1)return;
+  const prop=raw.slice(0,dash),val=raw.slice(dash+1);
+  const full=raw;
+  if(rules[full]){const s=rules[full]();if(s)Object.assign(el.style,s);return;}
+  if(rules[prop]){const s=rules[prop](val);if(s)Object.assign(el.style,s);}
+}
+
+function runPlayground(){
+  const input=document.getElementById('pg-input').value.trim();
+  const preview=document.getElementById('preview');
+  const out=document.getElementById('pg-out');
+  const classes=input.split(/\s+/).filter(c=>c.startsWith('chai-'));
+  if(!classes.length){out.textContent='// enter a chai-* class above';return;}
+
+  // reset
+  preview.removeAttribute('style');
+  preview.style.cssText='min-height:140px;border:1px dashed rgba(255,255,255,0.15);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;color:#666;transition:all .3s ease;padding:24px;text-align:center;font-family:var(--mono)';
+  preview.textContent='Preview';
+
+  classes.forEach(c=>applyClass(preview,c));
+
+  const applied=[];
+  const s=preview.style;
+  const skip=new Set(['min-height','border','border-radius','display','align-items','justify-content','font-size','color','transition','padding','text-align','font-family']);
+  for(let i=0;i<s.length;i++){
+    const p=s[i];
+    if(!skip.has(p)) applied.push(p+': '+s.getPropertyValue(p));
+  }
+  // also show changed ones
+  out.textContent = applied.length ? applied.join('\n') : '// no matching rules — check class name';
+  preview.textContent = classes.join(' ');
+}
+
+document.getElementById('pg-input').addEventListener('keydown', e => {
+  if(e.key==='Enter') runPlayground();
+});
+
+// ── Copy install ──
+function copyInstall(btn){
+  const text=`<div class="chai-p-6 chai-bg-blue chai-text-white chai-rounded-lg">\n  Hello ChaiTailwind\n</div>\n\n<script src="chai.js"><\/script>`;
+  navigator.clipboard.writeText(text).then(()=>{
+    btn.textContent='copied!';
+    setTimeout(()=>btn.textContent='copy',1500);
+  });
+}
+</script>
+</body>
+</html>
