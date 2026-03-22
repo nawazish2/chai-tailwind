@@ -356,45 +356,35 @@
 
   // ─── RESPONSIVE ───────────────────────────────────────────────
   // chai-md-p-6 → apply chai-p-6 only when window width >= 768
-  const responsiveQueue = []; // { el, bp, cls }
+  const responsiveQueue = []; // { el, bp, cls, props }
 
   function applyResponsive() {
     const w = window.innerWidth;
-    responsiveQueue.forEach(({ el, bp, cls }) => {
-      if (w >= breakpoints[bp]) {
-        applyClass(el, 'chai-' + cls);
-      }
+
+    // reset all responsive-controlled props first
+    responsiveQueue.forEach(({ el, props }) => {
+      if (props) props.forEach(p => { el.style[p] = ''; });
+    });
+
+    // re-apply in breakpoint order so larger bp wins
+    const bpOrder = ['sm', 'md', 'lg', 'xl'];
+    bpOrder.forEach(bp => {
+      responsiveQueue
+        .filter(item => item.bp === bp && w >= breakpoints[bp])
+        .forEach(({ el, cls }) => applyClass(el, 'chai-' + cls));
     });
   }
 
   // ─── GROUP HOVER ──────────────────────────────────────────────
-  // parent: chai-group
-  // child:  chai-group-hover-bg-blue → applies on parent hover
-  function setupGroupHover(groups) {
-    groups.forEach(group => {
-      const children = group.querySelectorAll('*');
-      const groupHoverEls = [];
-
-      children.forEach(child => {
-        child.classList.forEach(cls => {
-          if (cls.startsWith('chai-group-hover-')) {
-            const inner = 'chai-' + cls.slice(17);
-            const tempEl = document.createElement('div');
-            applyClass(tempEl, inner);
-            const props = Object.keys(tempEl.style).filter(k => tempEl.style[k]);
-            const originals = {};
-            props.forEach(p => { originals[p] = child.style[p] || ''; });
-            groupHoverEls.push({ child, inner, props, originals });
-            child.classList.remove(cls);
-          }
-        });
-      });
-
+  // Called AFTER we've collected groupHoverMap in the main pass
+  // groupHoverMap: Map<groupEl, Array<{child, inner, props, originals}>>
+  function setupGroupHover(groupHoverMap) {
+    groupHoverMap.forEach((entries, group) => {
       group.addEventListener('mouseenter', () => {
-        groupHoverEls.forEach(({ child, inner }) => applyClass(child, inner));
+        entries.forEach(({ child, inner }) => applyClass(child, inner));
       });
       group.addEventListener('mouseleave', () => {
-        groupHoverEls.forEach(({ child, props, originals }) => {
+        entries.forEach(({ child, props, originals }) => {
           props.forEach(p => { child.style[p] = originals[p]; });
         });
       });
@@ -405,18 +395,41 @@
   function run() {
     injectKeyframes();
 
-    const groups = [];
-    const allEls = document.querySelectorAll('*');
+    const allEls = Array.from(document.querySelectorAll('*'));
 
+    // PASS 1 — collect group parents and group-hover children
+    // We do this BEFORE removing any classes so nothing is lost
+    const groupEls = allEls.filter(el => el.classList.contains('chai-group'));
+    // Map<groupEl → [{child, inner, props, originals}]>
+    const groupHoverMap = new Map();
+
+    groupEls.forEach(group => {
+      const entries = [];
+      group.querySelectorAll('*').forEach(child => {
+        // snapshot classes as array — classList is live so iterate a copy
+        Array.from(child.classList).forEach(cls => {
+          if (!cls.startsWith('chai-group-hover-')) return;
+          const inner = 'chai-' + cls.slice(17); // e.g. 'chai-bg-blue'
+          const tempEl = document.createElement('div');
+          applyClass(tempEl, inner);
+          const props = Array.from(tempEl.style).filter(k => tempEl.style[k]);
+          const originals = {};
+          props.forEach(p => { originals[p] = child.style[p] || ''; });
+          entries.push({ child, inner, props, originals });
+        });
+      });
+      groupHoverMap.set(group, entries);
+    });
+
+    // PASS 2 — process every element normally
     allEls.forEach(el => {
       const toRemove = [];
 
-      el.classList.forEach(cls => {
+      Array.from(el.classList).forEach(cls => {
         if (!cls.startsWith('chai-')) return;
 
-        // group marker
-        if (cls === 'chai-group') {
-          groups.push(el);
+        // skip — already handled via groupHoverMap
+        if (cls === 'chai-group' || cls.startsWith('chai-group-hover-')) {
           toRemove.push(cls);
           return;
         }
@@ -445,12 +458,16 @@
         // responsive — chai-sm-*, chai-md-*, chai-lg-*, chai-xl-*
         const bpMatch = cls.match(/^chai-(sm|md|lg|xl)-(.+)$/);
         if (bpMatch) {
-          responsiveQueue.push({ el, bp: bpMatch[1], cls: bpMatch[2] });
+          // resolve which CSS props this class touches so we can reset them later
+          const tempEl = document.createElement('div');
+          applyClass(tempEl, 'chai-' + bpMatch[2]);
+          const props = Array.from(tempEl.style).filter(k => tempEl.style[k]);
+          responsiveQueue.push({ el, bp: bpMatch[1], cls: bpMatch[2], props });
           toRemove.push(cls);
           return;
         }
 
-        // normal class
+        // normal utility class
         applyClass(el, cls);
         toRemove.push(cls);
       });
@@ -458,10 +475,10 @@
       toRemove.forEach(c => el.classList.remove(c));
     });
 
-    // group hover setup (after all classes processed)
-    setupGroupHover(groups);
+    // PASS 3 — wire up group hover listeners
+    setupGroupHover(groupHoverMap);
 
-    // responsive — apply once on load + on resize
+    // responsive — apply once on load + recalculate on resize
     applyResponsive();
     window.addEventListener('resize', applyResponsive);
   }

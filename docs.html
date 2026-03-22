@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChaiTailwind — Docs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a; --bg2: #111; --bg3: #1a1a1a;
+    --border: rgba(255,255,255,0.08); --border2: rgba(255,255,255,0.15);
+    --text: #f0ede8; --muted: #666; --muted2: #999;
+    --accent: #e8c547; --accent2: #c9a832;
+    --green: #4ade80; --blue: #60a5fa; --red: #f87171; --purple: #a78bfa;
+    --mono: 'DM Mono', monospace; --serif: 'Instrument Serif', Georgia, serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: var(--mono); font-size: 14px; line-height: 1.6; display: flex; flex-direction: column; min-height: 100vh; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 32px; height: 52px; background: rgba(10,10,10,0.9); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  .nav-logo { font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--text); }
+  .nav-links { display: flex; gap: 24px; align-items: center; }
+  .nav-links a { font-size: 12px; color: var(--muted2); text-decoration: none; transition: color .2s; letter-spacing: 0.04em; }
+  .nav-links a:hover, .nav-links a.active { color: var(--text); }
+  .nav-links a.active { color: var(--accent); }
+
+  /* LAYOUT */
+  .layout { display: flex; padding-top: 52px; flex: 1; }
+
+  /* SIDEBAR */
+  .sidebar { width: 220px; flex-shrink: 0; position: sticky; top: 52px; height: calc(100vh - 52px); overflow-y: auto; border-right: 1px solid var(--border); padding: 28px 0; }
+  .sidebar::-webkit-scrollbar { width: 4px; }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+  .sb-group { margin-bottom: 24px; }
+  .sb-label { font-size: 10px; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; padding: 0 20px 8px; }
+  .sb-link { display: block; padding: 5px 20px; font-size: 12px; color: var(--muted2); text-decoration: none; transition: color .15s, background .15s; border-left: 2px solid transparent; }
+  .sb-link:hover { color: var(--text); background: rgba(255,255,255,0.03); }
+  .sb-link.active { color: var(--accent); border-left-color: var(--accent); background: rgba(232,197,71,0.05); }
+
+  /* MAIN */
+  .main { flex: 1; padding: 48px 56px; max-width: 860px; }
+
+  /* SECTIONS */
+  .doc-section { margin-bottom: 64px; scroll-margin-top: 72px; }
+  .section-tag { font-size: 10px; color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 10px; }
+  .section-title { font-family: var(--serif); font-size: 28px; font-weight: 400; color: var(--text); margin-bottom: 16px; line-height: 1.2; }
+  .section-desc { font-size: 13px; color: var(--muted2); line-height: 1.8; margin-bottom: 24px; max-width: 580px; font-weight: 300; }
+  .divider { height: 1px; background: var(--border); margin: 48px 0; }
+
+  /* CODE BLOCKS */
+  .code-block { border-radius: 8px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 16px; }
+  .code-header { display: flex; align-items: center; justify-content: space-between; padding: 8px 16px; background: var(--bg3); border-bottom: 1px solid var(--border); }
+  .code-filename { font-size: 11px; color: var(--muted); }
+  .copy-btn { font-size: 10px; color: var(--muted2); background: transparent; border: 1px solid var(--border2); border-radius: 4px; padding: 3px 10px; cursor: pointer; font-family: var(--mono); transition: color .2s, border-color .2s; }
+  .copy-btn:hover { color: var(--accent); border-color: var(--accent); }
+  pre { padding: 18px 20px; font-size: 12px; line-height: 1.8; overflow-x: auto; background: var(--bg2); }
+  .k { color: var(--blue); }
+  .s { color: var(--accent); }
+  .v { color: var(--green); }
+  .c { color: var(--muted); }
+  .t { color: var(--red); }
+  .p { color: var(--purple); }
+
+  /* UTILITY TABLE */
+  .util-table { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 12px; }
+  .util-table th { text-align: left; padding: 8px 14px; font-size: 10px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; border-bottom: 1px solid var(--border); font-weight: 400; }
+  .util-table td { padding: 9px 14px; border-bottom: 1px solid rgba(255,255,255,0.04); vertical-align: top; }
+  .util-table tr:last-child td { border-bottom: none; }
+  .util-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .cls { color: var(--blue); font-family: var(--mono); }
+  .css-out { color: var(--muted2); font-family: var(--mono); }
+  .note-out { color: var(--muted); font-size: 11px; }
+
+  /* LIVE PREVIEW */
+  .preview-wrap { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-bottom: 16px; }
+  .preview-label { padding: 7px 16px; background: var(--bg3); border-bottom: 1px solid var(--border); font-size: 10px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+  .preview-body { padding: 28px 24px; background: var(--bg2); }
+
+  /* BADGES */
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 500; margin-left: 8px; vertical-align: middle; }
+  .badge-new { background: rgba(74,222,128,0.15); color: var(--green); border: 1px solid rgba(74,222,128,0.3); }
+  .badge-tip { background: rgba(232,197,71,0.15); color: var(--accent); border: 1px solid rgba(232,197,71,0.3); }
+
+  /* CALLOUT */
+  .callout { padding: 14px 18px; border-radius: 8px; font-size: 13px; line-height: 1.7; margin-bottom: 20px; }
+  .callout-info { background: rgba(96,165,250,0.08); border-left: 2px solid var(--blue); color: var(--muted2); }
+  .callout-tip  { background: rgba(232,197,71,0.08); border-left: 2px solid var(--accent); color: var(--muted2); }
+  .callout b { color: var(--text); font-weight: 500; }
+
+  /* SEARCH */
+  .search-wrap { position: relative; margin-bottom: 28px; }
+  .search-input { width: 100%; padding: 10px 16px 10px 36px; background: var(--bg2); border: 1px solid var(--border2); border-radius: 8px; font-family: var(--mono); font-size: 13px; color: var(--text); outline: none; transition: border-color .2s; }
+  .search-input:focus { border-color: var(--accent); }
+  .search-input::placeholder { color: var(--muted); }
+  .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 14px; pointer-events: none; }
+  .search-results { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; }
+  .search-result { padding: 8px 12px; background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; cursor: pointer; transition: border-color .15s; }
+  .search-result:hover { border-color: var(--accent); }
+  .sr-class { color: var(--blue); font-size: 12px; }
+  .sr-css { color: var(--muted2); font-size: 11px; margin-top: 2px; }
+
+  @media (max-width: 768px) {
+    .sidebar { display: none; }
+    .main { padding: 32px 20px; }
+    nav { padding: 0 20px; }
+    .nav-links { gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <span style="color:var(--muted)">&lt;</span><span style="color:var(--accent)">chai</span><span style="color:var(--muted)">/&gt;</span>
+    &nbsp;ChaiTailwind
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="demo.html">Demo</a>
+    <a href="docs.html" class="active">Docs</a>
+    <a href="https://github.com/nawazish2/chai-tailwind" target="_blank" style="color:var(--accent)">GitHub →</a>
+  </div>
+</nav>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sb-group">
+      <div class="sb-label">Getting started</div>
+      <a href="#installation" class="sb-link active">Installation</a>
+      <a href="#how-it-works" class="sb-link">How it works</a>
+      <a href="#quick-start" class="sb-link">Quick start</a>
+    </div>
+    <div class="sb-group">
+      <div class="sb-label">Core utilities</div>
+      <a href="#spacing" class="sb-link">Spacing</a>
+      <a href="#colors" class="sb-link">Colors</a>
+      <a href="#typography" class="sb-link">Typography</a>
+      <a href="#borders" class="sb-link">Borders</a>
+      <a href="#layout" class="sb-link">Layout</a>
+      <a href="#sizing" class="sb-link">Sizing</a>
+      <a href="#effects" class="sb-link">Effects</a>
+    </div>
+    <div class="sb-group">
+      <div class="sb-label">Advanced</div>
+      <a href="#hover" class="sb-link">Hover states</a>
+      <a href="#focus" class="sb-link">Focus states</a>
+      <a href="#group-hover" class="sb-link">Group hover</a>
+      <a href="#responsive" class="sb-link">Responsive</a>
+      <a href="#dark-mode" class="sb-link">Dark mode</a>
+      <a href="#animations" class="sb-link">Animations</a>
+      <a href="#transitions" class="sb-link">Transitions</a>
+      <a href="#custom-colors" class="sb-link">Custom colors</a>
+    </div>
+    <div class="sb-group">
+      <div class="sb-label">Reference</div>
+      <a href="#search" class="sb-link">Search utilities</a>
+      <a href="#limitations" class="sb-link">Limitations</a>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- ── INSTALLATION ── -->
+    <section class="doc-section" id="installation">
+      <div class="section-tag">// getting started</div>
+      <h1 class="section-title">Installation</h1>
+      <p class="section-desc">No package manager needed. Download <code style="color:var(--accent)">chai.js</code> and drop one script tag at the end of your body. That's the entire setup.</p>
+
+      <div class="code-block">
+        <div class="code-header"><span class="code-filename">index.html</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><span class="c">&lt;!-- add at the very end of body --&gt;</span>
+<span class="k">&lt;script</span> src=<span class="s">"chai.js"</span><span class="k">&gt;&lt;/script&gt;</span></pre>
+      </div>
+
+      <div class="callout callout-tip">
+        <b>Important:</b> Always load chai.js as the last script tag. If you put it in <code style="color:var(--accent)">&lt;head&gt;</code>, the DOM won't be ready and nothing will be styled.
+      </div>
+
+      <div class="callout callout-info">
+        <b>Verify it's working:</b> Open DevTools console and run <code style="color:var(--accent)">document.querySelectorAll('[style]').length</code> — should return a number greater than 0.
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ── HOW IT WORKS ── -->
+    <section class="doc-section" id="how-it-works">
+      <div class="section-tag">// internals</div>
+      <h2 class="section-title">How it works</h2>
+      <p class="section-desc">chai.js runs once on DOMContentLoaded. It walks every element, parses chai-* class names, resolves them against a rules map, and injects inline styles.</p>
+
+      <div class="code-block">
+        <div class="code-header"><span class="code-filename">chai.js — simplified</span></div>
+        <pre><span class="c">// 1. inject keyframes for animate-* utilities</span>
+<span class="v">injectKeyframes</span>()
+
+<span class="c">// 2. walk every element</span>
+<span class="k">document</span>.<span class="v">querySelectorAll</span>(<span class="s">'*'</span>).<span class="v">forEach</span>(el => {
+  el.classList.<span class="v">forEach</span>(cls => {
+    <span class="k">if</span> (!cls.<span class="v">startsWith</span>(<span class="s">'chai-'</span>)) <span class="k">return</span>
+
+    <span class="c">// 3. parse: chai-p-4 → prop: 'p', val: '4'</span>
+    <span class="k">const</span> { prop, val } = <span class="v">parseClass</span>(cls)
+
+    <span class="c">// 4. look up rules map and apply</span>
+    <span class="k">const</span> styles = rules[prop](val)
+    Object.<span class="v">assign</span>(el.<span class="k">style</span>, styles)
+
+    <span class="c">// 5. clean up the class</span>
+    el.classList.<span class="v">remove</span>(cls)
+  })
+})</pre>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ── QUICK START ── -->
+    <section class="doc-section" id="quick-start">
+      <div class="section-tag">// example</div>
+      <h2 class="section-title">Quick start</h2>
+      <p class="section-desc">A complete working example — a card built entirely with chai-* classes.</p>
+
+      <div class="code-block">
+        <div class="code-header"><span class="code-filename">card.html</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><span class="k">&lt;div</span> class=<span class="s">"chai-bg-white chai-rounded-xl chai-shadow-lg chai-p-6 chai-w-full"</span><span class="k">&gt;</span>
+  <span class="k">&lt;h2</span> class=<span class="s">"chai-text-xl chai-font-bold chai-mb-2"</span><span class="k">&gt;</span>Hello ChaiTailwind<span class="k">&lt;/h2&gt;</span>
+  <span class="k">&lt;p</span> class=<span class="s">"chai-text-sm chai-text-gray chai-mb-4"</span><span class="k">&gt;</span>
+    Utility-first CSS at runtime.
+  <span class="k">&lt;/p&gt;</span>
+  <span class="k">&lt;button</span> class=<span class="s">"chai-bg-blue chai-text-white chai-px-4 chai-py-2
+                  chai-rounded-lg chai-cursor-pointer chai-transition
+                  chai-hover-bg-indigo"</span><span class="k">&gt;</span>
+    Get started
+  <span class="k">&lt;/button&gt;</span>
+<span class="k">&lt;/div&gt;</span>
+
+<span class="k">&lt;script</span> src=<span class="s">"chai.js"</span><span class="k">&gt;&lt;/script&gt;</span></pre>
+      </div>
+
+      <div class="preview-wrap">
+        <div class="preview-label">output after chai.js runs</div>
+        <div class="preview-body">
+          <div style="background:#fff;border-radius:12px;box-shadow:0 10px 15px rgba(0,0,0,0.1);padding:24px;max-width:320px">
+            <h2 style="font-size:20px;font-weight:bold;margin-bottom:8px;color:#111;font-family:'DM Mono',monospace">Hello ChaiTailwind</h2>
+            <p style="font-size:14px;color:#6b7280;margin-bottom:16px;font-family:'DM Mono',monospace">Utility-first CSS at runtime.</p>
+            <button style="background:#3b82f6;color:#fff;padding:8px 16px;border-radius:8px;border:none;cursor:pointer;font-family:'DM Mono',monospace;font-size:13px">Get started</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ── SPACING ── -->
+    <section class="doc-section" id="spacing">
+      <div class="section-tag">// utilities</div>
+      <h2 class="section-title">Spacing</h2>
+      <p class="section-desc">All spacing utilities use a 4px scale — <code style="color:var(--accent)">chai-p-4</code> = <code style="color:var(--green)">padding: 16px</code>. Supports 0–16 and beyond.</p>
+      <table class="util-table">
+        <tr><th>Class</th><th>CSS output</th></tr>
+        <tr><td class="cls">chai-p-{n}</td><td class="css-out">padding: n×4px</td></tr>
+        <tr><td class="cls">chai-px-{n}</td><td class="css-out">padding-left: n×4px; padding-right: n×4px</td></tr>
+        <tr><td class="cls">chai-py-{n}</td><td class="css-out">padding-top: n×4px; padding-bottom: n×4px</td></tr>
+        <tr><td class="cls">chai-pt/pb/pl/pr-{n}</td><td class="css-out">padding-top / bottom / left / right: n×4px</td></tr>
+        <tr><td class="cls">chai-m-{n}</td><td class="css-out">margin: n×4px</td></tr>
+        <tr><td class="cls">chai-mx-{n}</td><td class="css-out">margin-left: n×4px; margin-right: n×4px</td></tr>
+        <tr><td class="cls">chai-mx-auto</td><td class="css-out">margin-left: auto; margin-right: auto</td></tr>
+        <tr><td class="cls">chai-my-{n}</td><td class="css-out">margin-top: n×4px; margin-bottom: n×4px</td></tr>
+        <tr><td class="cls">chai-mt/mb/ml/mr-{n}</td><td class="css-out">margin-top / bottom / left / right: n×4px</td></tr>
+        <tr><td class="cls">chai-gap-{n}</td><td class="css-out">gap: n×4px</td></tr>
+        <tr><td class="cls">chai-gap-x-{n}</td><td class="css-out">column-gap: n×4px</td></tr>
+        <tr><td class="cls">chai-gap-y-{n}</td><td class="css-out">row-gap: n×4px</td></tr>
+      </table>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ── COLORS ── -->
+    <section class="doc-section" id="colors">
+      <h2 class="section-title">Colors</h2>
+      <p class="section-desc">Apply background and text colors using named colors or custom hex values.</p>
+      <table class="util-table">
+        <tr><th>Class</th><th>CSS output</th></tr>
+        <tr><td class="cls">chai-bg-{color}</td><td class="css-out">background-color: {value}</td></tr>
+        <tr><td class="cls">chai-text-{color}</td><td class="css-out">color: {value}</td></tr>
+        <tr><td class="cls">chai-bg-[#hexcode]</td><td class="css-out">background-color: #hexcode</td></tr>
+        <tr><td class="cls">chai-text-[#hexcode]</td><td class="css-out">color: #hexcode</td></tr>
+        <tr><td class="cls">chai-bg-[var(--x)]</td><td class="css-out">background-color: var(--x)</td></tr>
+      </table>
+      <p class="section-desc" style="margin-top:8px">Named colors: <code style="color:var(--accent)">red · blue · green · yellow · orange · purple · pink · gray · white · black · slate · teal · cyan · indigo · lime · amber · rose</code></p>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ── TYPOGRAPHY ── -->
+    <section class="doc-section" id="typography">
+      <h2 class="section-title">Typography</h2>
+      <table class="util-table">
+        <tr><th>Class</th><th>CSS output</th></tr>
+        <tr><td class="cls">chai-text-xs</td><td class="css-out">font-size: 12px</td></tr>
+        <tr><td class="cls">chai-text-sm</td><td class="css-out">font-size: 14px</td></tr>
+        <tr><td class="cls">chai-text-base</td><td class="css-out">font-size: 16px</td></tr>
+        <tr><td class="cls">chai-text-lg</td><td class="css-out">font-size: 18px</td></tr>
+        <tr><td class="cls">chai-text-xl</td><td class="css-out">font-size: 20px</td></tr>
+        <tr><td class="cls">chai-text-2xl/3xl/4xl</td><td class="css-out">font-size: 24px / 30px / 36px</td></tr>
+        <tr><td class="cls">chai-font-bold</td><td class="css-out">font-weight: bold</td></tr>
+        <tr><td class="cls">chai-font-semibold</td><td class="css-out">font-weight: 600</td></tr>
+        <tr><td class="cls">chai-font-normal</td><td class="css-out">font-weight: normal</td></tr>
+        <tr><td class="cls">chai-font-italic</td><td class="css-out">font-style: italic</td></tr>
+        <tr><td class="cls">chai-text-center/left/right</td><td class="css-out">text-align: center / left / right</td></tr>
+        <tr><td class="cls">chai-uppercase/lowercase/capitalize</td><td class="css-out">text-transform</td></tr>
+        <tr><td class="cls">chai-underline</td><td class="css-out">text-decoration: underline</td></tr>
+        <tr><td class="cls">chai-truncate</td><td class="css-out">overflow: hidden; text-overflow: ellipsis; white-space: nowrap</td></tr>
+        <tr><td class="cls">chai-line-clamp-{n}</td><td class="css-out">-webkit-line-clamp: n</td></tr>
+        <tr><td class="cls">chai-tracking-tight/wide/wider</td><td class="css-out">letter-spacing</td></tr>
+        <tr><td class="cls">chai-leading-tight/normal/relaxed/loose</td><td class="css-out">line-height</td></tr>
+      </table>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ── BORDERS ── -->
+    <section class="doc-section" id="borders">
+      <h2 class="section-title">Borders</h2>
+      <table class="util-table">
+        <tr><th>Class</th><th>CSS output</th></tr>
+        <tr><td class="cls">chai-border</td><td class="css-out">border: 1px solid #d1d5db</td></tr>
+        <tr><td class="cls">chai-border-t/b/l/r</td><td class="css-out">border-top / bottom / left / right</td></tr>
+        <tr><td class="cls">chai-border-2 / border-4</td><td class="css-out">border: 2px / 4px solid #d1d5db</td></tr>
+        <tr><td class="cls">chai-border-none</td><td class="css-out">border: none</td></tr>
+        <tr><td class="cls">chai-rounded-sm</td><td class="css-out">border-radius: 3px</td></tr>
+        <tr><td class="cls">chai-rounded</td><td class="css-out">border-radius: 6px</td></tr>
+        <tr><td class="cls">chai-rounded-md/lg/xl/2xl</td><td class="css-out">border-radius: 8px / 12px / 16px / 20px</td></tr>
+        <tr><td class="cls">chai-rounded-full</td><td class="css-out">border-radius: 9999px</td></tr>
+        <tr><td class="cls">chai-outline-none</td><td class="css-out">outline: none</td></tr>
+        <tr><td class="cls">chai-ring</td><td class="css-out">box-shadow: 0 0 0 3px rgba(59,130,246,0.5)</td></tr>
+      </table>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ── LAYOUT ── -->
+    <section class="doc-section" id="layout">
+      <h2 class="section-title">Layout</h2>
+      <table class="util-table">
+        <tr><th>Class</th><th>CSS output</th></tr>
+        <tr><td class="cls">chai-flex</td><td class="css-out">display: flex</td></tr>
+        <tr><td class="cls">chai-block / chai-inline / chai-hidden</td><td class="css-out">display: block / inline / none</td></tr>
+        <tr><td class="cls">chai-inline-flex / chai-inline-block</td><td class="css-out">display: inline-flex / inline-block</td></tr>
+        <tr><td class="cls">chai-grid</td><td class="css-out">display: grid</td></tr>
+        <tr><td class="cls">chai-grid-cols-{n}</td><td class="css-out">grid-template-columns: repeat(n, 1fr)</td></tr>
+        <tr><td class="cls">chai-flex-col / chai-flex-row</td><td class="css-out">flex-direction: column / row</td></tr>
+        <tr><td class="cls">chai-flex-wrap / chai-flex-nowrap</td><td class="css-out">flex-wrap: wrap / nowrap</td></tr>
+        <tr><td class="cls">chai-flex-1 / chai-flex-auto / chai-flex-none</td><td class="css-out">flex shorthand</td></tr>
+        <tr><td class="cls">chai-items-center/start/end/stretch</td><td class="css-out">align-items</td></tr>
+        <tr><td class="cls">chai-justify-center/between/around/end</td><td class="css-out">justify-content</td></tr>
+        <tr><td class="cls">chai-relative / chai-absolute / chai-fixed / chai-sticky</td><td class="css-out">position</td></tr>
+        <tr><td class="cls">chai-z-{n}</td><td class="css-out">z-index: n</td></tr>
+        <tr><td class="cls">chai-inset-0</td><td class="css-out">top/right/bottom/left: 0</td></tr>
+      </table>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ── HOVER ── -->
+    <section class="doc-section" id="hover">
+      <div class="section-tag">// advanced</div>
+      <h2 class="section-title">Hover states <span class="badge badge-new">new</span></h2>
+      <p class="section-desc">Since inline styles can't use :hover, chai.js attaches mouseenter/mouseleave event listeners instead. Prefix any utility with <code style="color:var(--accent)">hover-</code>.</p>
+
+      <div class="code-block">
+        <div class="code-header"><span class="code-filename">example</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><span class="k">&lt;button</span> class=<span class="s">"chai-bg-black chai-text-white
+               chai-hover-bg-blue chai-transition
+               chai-px-6 chai-py-3 chai-rounded-lg"</span><span class="k">&gt;</span>
+  Hover me
+<span class="k">&lt;/button&gt;</span></pre>
+      </div>
+      <div class="callout callout-tip"><b>Tip:</b> Combine with <code style="color:var(--accent)">chai-transition</code> for smooth color changes on hover.</div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ── GROUP HOVER ── -->
+    <section class="doc-section" id="group-hover">
+      <h2 class="section-title">Group hover <span class="badge badge-new">new</span></h2>
+      <p class="section-desc">Mark a parent with <code style="color:var(--accent)">chai-group</code>. Any child with <code style="color:var(--accent)">chai-group-hover-*</code> will react when the parent is hovered.</p>
+
+      <div class="code-block">
+        <div class="code-header"><span class="code-filename">example</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><span class="k">&lt;div</span> class=<span class="s">"chai-group chai-p-6 chai-bg-white chai-rounded-xl chai-cursor-pointer"</span><span class="k">&gt;</span>
+  <span class="k">&lt;div</span> class=<span class="s">"chai-group-hover-bg-blue chai-rounded-full"</span><span class="k">&gt;</span>
+    icon
+  <span class="k">&lt;/div&gt;</span>
+  <span class="k">&lt;h3</span> class=<span class="s">"chai-group-hover-text-blue"</span><span class="k">&gt;</span>
+    Title
+  <span class="k">&lt;/h3&gt;</span>
+<span class="k">&lt;/div&gt;</span></pre>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ── RESPONSIVE ── -->
+    <section class="doc-section" id="responsive">
+      <h2 class="section-title">Responsive <span class="badge badge-new">new</span></h2>
+      <p class="section-desc">Prefix any utility with a breakpoint to apply it only above that width. Recalculates on window resize.</p>
+
+      <table class="util-table">
+        <tr><th>Prefix</th><th>Breakpoint</th><th>Example</th></tr>
+        <tr><td class="cls">chai-sm-*</td><td class="css-out">≥ 640px</td><td class="note-out">chai-sm-p-4</td></tr>
+        <tr><td class="cls">chai-md-*</td><td class="css-out">≥ 768px</td><td class="note-out">chai-md-bg-blue</td></tr>
+        <tr><td class="cls">chai-lg-*</td><td class="css-out">≥ 1024px</td><td class="note-out">chai-lg-text-xl</td></tr>
+        <tr><td class="cls">chai-xl-*</td><td class="css-out">≥ 1280px</td><td class="note-out">chai-xl-hidden</td></tr>
+      </table>
+
+      <div class="code-block">
+        <div class="code-header"><span class="code-filename">example</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><span class="c">&lt;!-- red on mobile, blue at sm, green at md --&gt;</span>
+<span class="k">&lt;div</span> class=<span class="s">"chai-bg-red chai-sm-bg-blue chai-md-bg-green"</span><span class="k">&gt;</span>
+  Responsive background
+<span class="k">&lt;/div&gt;</span></pre>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ── DARK MODE ── -->
+    <section class="doc-section" id="dark-mode">
+      <h2 class="section-title">Dark mode <span class="badge badge-new">new</span></h2>
+      <p class="section-desc">Prefix any utility with <code style="color:var(--accent)">dark-</code> to apply it only when the system is in dark mode. Reads <code style="color:var(--green)">prefers-color-scheme: dark</code> on load.</p>
+
+      <div class="code-block">
+        <div class="code-header"><span class="code-filename">example</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><span class="k">&lt;div</span> class=<span class="s">"chai-bg-white chai-text-black
+           chai-dark-bg-black chai-dark-text-white
+           chai-p-6 chai-rounded-xl"</span><span class="k">&gt;</span>
+  Adapts to system theme
+<span class="k">&lt;/div&gt;</span></pre>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ── ANIMATIONS ── -->
+    <section class="doc-section" id="animations">
+      <h2 class="section-title">Animations <span class="badge badge-new">new</span></h2>
+      <p class="section-desc">Keyframes are injected once into <code style="color:var(--accent)">&lt;head&gt;</code> by chai.js on load. No separate CSS file needed.</p>
+
+      <table class="util-table">
+        <tr><th>Class</th><th>Effect</th></tr>
+        <tr><td class="cls">chai-animate-spin</td><td class="css-out">continuous 360° rotation</td></tr>
+        <tr><td class="cls">chai-animate-ping</td><td class="css-out">scale + fade out (like a radar ping)</td></tr>
+        <tr><td class="cls">chai-animate-pulse</td><td class="css-out">opacity fade in/out</td></tr>
+        <tr><td class="cls">chai-animate-bounce</td><td class="css-out">vertical bounce</td></tr>
+        <tr><td class="cls">chai-animate-fade-in</td><td class="css-out">fade in from opacity 0</td></tr>
+        <tr><td class="cls">chai-animate-slide-up</td><td class="css-out">slide up + fade in</td></tr>
+        <tr><td class="cls">chai-animate-none</td><td class="css-out">removes animation</td></tr>
+      </table>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ── TRANSITIONS ── -->
+    <section class="doc-section" id="transitions">
+      <h2 class="section-title">Transitions <span class="badge badge-new">new</span></h2>
+      <table class="util-table">
+        <tr><th>Class</th><th>CSS output</th></tr>
+        <tr><td class="cls">chai-transition</td><td class="css-out">transition: all 0.2s ease</td></tr>
+        <tr><td class="cls">chai-transition-colors</td><td class="css-out">transition: color, background-color, border-color 0.2s</td></tr>
+        <tr><td class="cls">chai-transition-transform</td><td class="css-out">transition: transform 0.2s ease</td></tr>
+        <tr><td class="cls">chai-duration-150/200/300/500</td><td class="css-out">transition-duration: 150ms / 200ms / 300ms / 500ms</td></tr>
+        <tr><td class="cls">chai-ease-in/out/in-out</td><td class="css-out">transition-timing-function</td></tr>
+      </table>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ── CUSTOM COLORS ── -->
+    <section class="doc-section" id="custom-colors">
+      <h2 class="section-title">Custom colors</h2>
+      <p class="section-desc">Use square brackets to pass any hex code or CSS variable directly.</p>
+      <div class="code-block">
+        <div class="code-header"><span class="code-filename">example</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+        <pre><span class="c">&lt;!-- hex codes --&gt;</span>
+<span class="k">&lt;div</span> class=<span class="s">"chai-bg-[#ff6347] chai-text-[#ffffff]"</span><span class="k">&gt;</span>Tomato<span class="k">&lt;/div&gt;</span>
+
+<span class="c">&lt;!-- CSS variables --&gt;</span>
+<span class="k">&lt;div</span> class=<span class="s">"chai-bg-[var(--brand-color)]"</span><span class="k">&gt;</span>Brand color<span class="k">&lt;/div&gt;</span></pre>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ── SEARCH ── -->
+    <section class="doc-section" id="search">
+      <div class="section-tag">// reference</div>
+      <h2 class="section-title">Search utilities</h2>
+      <p class="section-desc">Find any utility by class name or CSS property.</p>
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input class="search-input" id="search-input" type="text" placeholder="Search — try 'padding' or 'chai-flex'..." oninput="doSearch(this.value)">
+      </div>
+      <div class="search-results" id="search-results"></div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ── LIMITATIONS ── -->
+    <section class="doc-section" id="limitations">
+      <h2 class="section-title">Known limitations</h2>
+      <div class="callout callout-info" style="margin-bottom:12px">
+        <b>No :hover via inline styles</b> — solved with JS event listeners. Works for most cases but won't work if JS is disabled.
+      </div>
+      <div class="callout callout-info" style="margin-bottom:12px">
+        <b>No real media queries</b> — responsive utilities use window.innerWidth checks on resize instead. Close enough for most projects.
+      </div>
+      <div class="callout callout-info" style="margin-bottom:12px">
+        <b>No pseudo-elements</b> — ::before and ::after can't be styled with inline styles. Use a real stylesheet for those.
+      </div>
+      <div class="callout callout-info">
+        <b>Dark mode applies on load only</b> — if the user switches themes mid-session, a page reload is needed to re-apply dark classes.
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+// ── sidebar active state on scroll ──
+const sections = document.querySelectorAll('.doc-section');
+const sbLinks = document.querySelectorAll('.sb-link');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 80) current = s.id; });
+  sbLinks.forEach(l => {
+    l.classList.toggle('active', l.getAttribute('href') === '#' + current);
+  });
+});
+
+// ── copy button ──
+function copyCode(btn) {
+  const pre = btn.closest('.code-block').querySelector('pre');
+  navigator.clipboard.writeText(pre.innerText).then(() => {
+    btn.textContent = 'copied!';
+    setTimeout(() => btn.textContent = 'copy', 1500);
+  });
+}
+
+// ── search ──
+const allUtils = [
+  { cls: 'chai-p-{n}',       css: 'padding: n×4px' },
+  { cls: 'chai-px-{n}',      css: 'padding-left/right: n×4px' },
+  { cls: 'chai-py-{n}',      css: 'padding-top/bottom: n×4px' },
+  { cls: 'chai-m-{n}',       css: 'margin: n×4px' },
+  { cls: 'chai-mx-auto',     css: 'margin-left/right: auto' },
+  { cls: 'chai-gap-{n}',     css: 'gap: n×4px' },
+  { cls: 'chai-bg-{color}',  css: 'background-color: value' },
+  { cls: 'chai-text-{color}',css: 'color: value' },
+  { cls: 'chai-bg-[#hex]',   css: 'background-color: #hex' },
+  { cls: 'chai-text-sm',     css: 'font-size: 14px' },
+  { cls: 'chai-text-xl',     css: 'font-size: 20px' },
+  { cls: 'chai-font-bold',   css: 'font-weight: bold' },
+  { cls: 'chai-text-center', css: 'text-align: center' },
+  { cls: 'chai-uppercase',   css: 'text-transform: uppercase' },
+  { cls: 'chai-truncate',    css: 'overflow: hidden; text-overflow: ellipsis; white-space: nowrap' },
+  { cls: 'chai-border',      css: 'border: 1px solid #d1d5db' },
+  { cls: 'chai-rounded-lg',  css: 'border-radius: 12px' },
+  { cls: 'chai-rounded-full',css: 'border-radius: 9999px' },
+  { cls: 'chai-flex',        css: 'display: flex' },
+  { cls: 'chai-flex-col',    css: 'flex-direction: column' },
+  { cls: 'chai-items-center',css: 'align-items: center' },
+  { cls: 'chai-justify-between', css: 'justify-content: space-between' },
+  { cls: 'chai-hidden',      css: 'display: none' },
+  { cls: 'chai-grid',        css: 'display: grid' },
+  { cls: 'chai-grid-cols-{n}', css: 'grid-template-columns: repeat(n, 1fr)' },
+  { cls: 'chai-w-full',      css: 'width: 100%' },
+  { cls: 'chai-h-full',      css: 'height: 100%' },
+  { cls: 'chai-shadow-lg',   css: 'box-shadow: 0 10px 15px rgba(0,0,0,0.1)' },
+  { cls: 'chai-opacity-{n}', css: 'opacity: n/100' },
+  { cls: 'chai-transition',  css: 'transition: all 0.2s ease' },
+  { cls: 'chai-hover-*',     css: 'applies on mouseenter via JS' },
+  { cls: 'chai-focus-*',     css: 'applies on focus via JS' },
+  { cls: 'chai-group',       css: 'marks parent for group-hover' },
+  { cls: 'chai-group-hover-*', css: 'applies when parent is hovered' },
+  { cls: 'chai-sm-*',        css: 'applies at ≥640px' },
+  { cls: 'chai-md-*',        css: 'applies at ≥768px' },
+  { cls: 'chai-lg-*',        css: 'applies at ≥1024px' },
+  { cls: 'chai-dark-*',      css: 'applies when prefers-color-scheme: dark' },
+  { cls: 'chai-animate-spin',  css: 'continuous rotation animation' },
+  { cls: 'chai-animate-pulse', css: 'opacity pulse animation' },
+  { cls: 'chai-animate-bounce',css: 'bounce animation' },
+  { cls: 'chai-animate-fade-in', css: 'fade in animation' },
+  { cls: 'chai-cursor-pointer', css: 'cursor: pointer' },
+  { cls: 'chai-select-none',   css: 'user-select: none' },
+  { cls: 'chai-sr-only',       css: 'visually hidden, accessible to screen readers' },
+  { cls: 'chai-aspect-square', css: 'aspect-ratio: 1 / 1' },
+  { cls: 'chai-aspect-video',  css: 'aspect-ratio: 16 / 9' },
+  { cls: 'chai-overflow-hidden', css: 'overflow: hidden' },
+  { cls: 'chai-relative',    css: 'position: relative' },
+  { cls: 'chai-absolute',    css: 'position: absolute' },
+  { cls: 'chai-z-{n}',       css: 'z-index: n' },
+];
+
+function doSearch(q) {
+  const out = document.getElementById('search-results');
+  if (!q.trim()) { out.innerHTML = ''; return; }
+  const matches = allUtils.filter(u =>
+    u.cls.includes(q.toLowerCase()) || u.css.includes(q.toLowerCase())
+  ).slice(0, 8);
+  if (!matches.length) {
+    out.innerHTML = '<div style="font-size:12px;color:var(--muted);padding:8px 0">No results found</div>';
+    return;
+  }
+  out.innerHTML = matches.map(u => `
+    <div class="search-result" onclick="document.getElementById('search-input').value='${u.cls}'">
+      <div class="sr-class">${u.cls}</div>
+      <div class="sr-css">${u.css}</div>
+    </div>
+  `).join('');
+}
+</script>
+</body>
+</html>
